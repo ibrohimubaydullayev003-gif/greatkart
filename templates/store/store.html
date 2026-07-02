@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Do'kon{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end mb-4">
+    <a href="{% url 'home' %}" 
+       class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 px-4 py-2 back-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+        </svg>
+        Bosh sahifaga qaytish
+    </a>
+</div>
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Kategoriyalar</h5>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <a href="{% url 'store' %}" class="text-decoration-none">Barcha mahsulotlar</a>
+                    </li>
+                    {% for category in links %}
+                    <li class="list-group-item">
+                        <a href="{{ category.get_url }}" class="text-decoration-none">{{ category.category_name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Products -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="mb-0">Mahsulotlar ({{ product_count }})</h4>
+            </div>
+            
+            <div class="row">
+                {% for product in products %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="{{ product.get_url }}">
+                            <img src="{{ product.images.url }}" class="card-img-top product-img" alt="{{ product.product_name }}">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{{ product.get_url }}" class="text-decoration-none text-dark">
+                                    {{ product.product_name }}
+                                </a>
+                            </h5>
+                            <p class="card-text text-primary fw-bold">${{ product.price }}</p>
+                            {% if product.stock > 0 %}
+                            <a href="{% url 'add_cart' product.id %}" class="btn btn-primary btn-sm">
+                                <i class="fa fa-cart-plus"></i> Savatga qo'shish
+                            </a>
+                            {% else %}
+                            <button class="btn btn-secondary btn-sm" disabled>Tugagan</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">Mahsulotlar topilmadi</div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if products.has_other_pages %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if products.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ products.previous_page_number }}">Oldingi</a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in products.paginator.page_range %}
+                    {% if products.number == num %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                    {% endfor %}
+                    
+                    {% if products.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ products.next_page_number }}">Keyingi</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Logo */
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+}
+
+.logo-text:hover {
+    text-decoration: none;
+    color: #333;
+}
+
+/* Banner */
+.banner-gradient {
+    background: linear-gradient(135deg, #e91e8c 0%, #40c4ff 100%);
+    border-radius: 15px;
+    padding: 60px 20px;
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: contain;
+    padding: 20px;
+    background-color: #fff;
+}
+
+/* Payment Cards */
+.payment-card {
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.payment-card:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+/* Search */
+.search .form-control {
+    border-radius: 25px 0 0 25px;
+    border-right: none;
+}
+
+.search .btn {
+    border-radius: 0 25px 25px 0;
+}
+
+/* Card Headers */
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Footer */
+.section-footer {
+    margin-top: auto;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #003d80 100%);
+}
+
+/* Form Controls */
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+}
+
+/* Tables */
+.table th {
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Pagination */
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border: none;
+}
+
+/* Dashboard Sidebar */
+.list-group-item a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.list-group-item a:hover {
+    color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .banner-gradient {
+        padding: 40px 15px;
+    }
+    
+    .banner-gradient h1 {
+        font-size: 2rem;
+    }
+}

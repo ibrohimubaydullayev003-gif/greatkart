@@ -1,0 +1,16 @@
+{% autoescape off %}
+Salom {{ user.first_name|default:user.email }},
+
+Sizning GreatKart hisobingiz muvaffaqiyatli yaratildi.
+
+Hisobingizni faollashtirish uchun quyidagi havolani bosing:
+
+http://{{ domain }}{% url 'activate' uidb64=uid token=token %}
+
+Ushbu havola 24 soat ichida ishlaydi.
+
+Agar siz bu ro‘yxatdan o‘tishni so‘ramagan bo‘lsangiz, bu xabarni e’tiborsiz qoldiring.
+
+Hurmat bilan,
+GreatKart jamoasi
+{% endautoescape %}

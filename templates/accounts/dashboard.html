@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kabinet | {{ user.full_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-card {
+        transition: all 0.3s ease;
+        border: none;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: 700;
+    }
+    .sidebar-nav .nav-link {
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+    }
+    .sidebar-nav .nav-link.active,
+    .sidebar-nav .nav-link:hover {
+        background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        {% if userprofile.profile_picture %}
+                            <img src="{{ userprofile.profile_picture.url }}" 
+                                 class="rounded-circle border border-4 border-light shadow" 
+                                 width="115" height="115" alt="Profile">
+                        {% else %}
+                            <img src="{% static 'images/default-avatar.png' %}" 
+                                 class="rounded-circle border border-4 border-light shadow" 
+                                 width="115" height="115" alt="Profile">
+                        {% endif %}
+                        <h5 class="mt-3 mb-1">{{ user.full_name }}</h5>
+                        <p class="text-muted small">{{ user.email }}</p>
+                    </div>
+
+                    <ul class="nav flex-column sidebar-nav">
+                        <li class="nav-item">
+                            <a href="{% url 'dashboard' %}" class="nav-link active">
+                                <i class="fa fa-home me-3"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'my_orders' %}" class="nav-link">
+                                <i class="fa fa-shopping-bag me-3"></i> Buyurtmalarim
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="fa fa-heart me-3"></i> Sevimlilar
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'edit_profile' %}" class="nav-link">
+                                <i class="fa fa-user-edit me-3"></i> Profilni tahrirlash
+                            </a>
+                        </li>
+                        {% if request.user.role == 'seller' %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body text-center">
+        <h5 class="mb-3">Sotuvchi paneli</h5>
+
+        <a href="{% url 'add_product' %}" class="btn btn-success">
+            <i class="fa fa-plus-circle"></i>
+            Mahsulot qo'shish
+        </a>
+    </div>
+</div>
+{% endif %}
+                        <li class="nav-item">
+                            <a href="{% url 'change_password' %}" class="nav-link">
+                                <i class="fa fa-lock me-3"></i> Parolni o‘zgartirish
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a href="{% url 'logout' %}" class="nav-link text-danger">
+                                <i class="fa fa-sign-out-alt me-3"></i> Chiqish
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9 col-xl-10">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Xush kelibsiz, {{ user.first_name }}!</h1>
+                    <p class="text-muted">Hisobingizni boshqaring</p>
+                </div>
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Bosh sahifaga
+                </a>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="dashboard-card card shadow-sm bg-primary text-white h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="stat-number">{{ orders_count|default:0 }}</h2>
+                                    <p class="mb-0">Jami buyurtmalar</p>
+                                </div>
+                                <i class="fa fa-shopping-bag fa-4x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="stat-number text-success">3</h2>
+                                    <p class="mb-0">Faol buyurtmalar</p>
+                                </div>
+                                <i class="fa fa-truck fa-4x text-success opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="stat-number text-warning">124 500</h2>
+                                    <p class="mb-0">Bonus ballari</p>
+                                </div>
+                                <i class="fa fa-gift fa-4x text-warning opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Summary -->
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Profil ma'lumotlari</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="row g-3">
+                                <div class="col-6"><strong>Ism:</strong></div>
+                                <div class="col-6">{{ user.first_name }}</div>
+                                <div class="col-6"><strong>Familiya:</strong></div>
+                                <div class="col-6">{{ user.last_name }}</div>
+                                <div class="col-6"><strong>Email:</strong></div>
+                                <div class="col-6">{{ user.email }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row g-3">
+                                <div class="col-6"><strong>Telefon:</strong></div>
+                                <div class="col-6">{{ user.phone_number|default:'—' }}</div>
+                                <div class="col-6"><strong>Manzil:</strong></div>
+                                <div class="col-6">{{ userprofile.full_address|default:'—' }}</div>
+                                <div class="col-6"><strong>Shahar:</strong></div>
+                                <div class="col-6">{{ userprofile.city|default:'—' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-primary mt-4">
+                        <i class="fa fa-edit"></i> Profilni to‘liq tahrirlash
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0">Oxirgi buyurtmalar</h5>
+                    <a href="{% url 'my_orders' %}" class="btn btn-sm btn-outline-primary">Barchasini ko‘rish</a>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#ID</th>
+                                    <th>Sana</th>
+                                    <th>Mahsulotlar</th>
+                                    <th>Summa</th>
+                                    <th>Holati</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in recent_orders %}
+                                <tr>
+                                    <td><strong>#{{ order.id }}</strong></td>
+                                    <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                                    <td>{{ order.get_total_items|default:1 }} ta</td>
+                                    <td class="fw-bold">{{ order.order_total|default:0 }} so‘m</td>
+                                    <td>
+                                        <span class="badge bg-{{ order.get_status_color|default:'secondary' }}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fa fa-box fa-5x text-muted mb-3"></i>
+                        <p class="lead">Sizda hali buyurtma yo‘q</p>
+                        <a href="{% url 'store' %}" class="btn btn-lg btn-primary">Do‘konga o‘tish</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

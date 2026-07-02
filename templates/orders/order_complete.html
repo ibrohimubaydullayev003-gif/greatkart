@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buyurtma tasdiqlandi{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="fa fa-check-circle fa-5x text-success"></i>
+                    </div>
+                    <h2 class="mb-3">Buyurtmangiz uchun rahmat!</h2>
+                    <p class="text-muted mb-4">Buyurtmangiz muvaffaqiyatli qabul qilindi</p>
+                    
+                    <div class="row justify-content-center mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>Buyurtma raqami:</strong></p>
+                                    <p class="mb-0 h5">{{ order_number }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>Tranzaksiya ID:</strong></p>
+                                    <p class="mb-0 h5">{{ transID }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mb-3">Buyurtma tafsilotlari</h5>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Mahsulot</th>
+                                <th>Narx</th>
+                                <th>Miqdor</th>
+                                <th>Jami</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in ordered_products %}
+                            <tr>
+                                <td>{{ item.product.product_name }}</td>
+                                <td>${{ item.product_price }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ item.product_price|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Jami:</strong></td>
+                                <td><strong>${{ subtotal|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Soliq:</strong></td>
+                                <td><strong>${{ order.tax|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Umumiy:</strong></td>
+                                <td><strong>${{ order.order_total|floatformat:2 }}</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <a href="{% url 'store' %}" class="btn btn-primary">Xaridni davom ettirish</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

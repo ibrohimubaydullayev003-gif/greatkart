@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buyurtma #{{ order.order_number }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <h2>Buyurtma #{{ order.order_number }}</h2>
+    <p class="text-muted">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+
+    <div class="card">
+        <div class="card-body">
+            <h5>Buyurtma tafsilotlari</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mahsulot</th>
+                        <th>Narx</th>
+                        <th>Miqdor</th>
+                        <th>Jami</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_detail %}
+                    <tr>
+                        <td>{{ item.product.product_name }}</td>
+                        <td>${{ item.product_price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ item.product_price|floatformat:2|multiply:item.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

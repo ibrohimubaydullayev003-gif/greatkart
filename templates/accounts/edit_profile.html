@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profilni tahrirlash - {{ user.full_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-card {
+        border: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    .form-control, .form-select {
+        padding: 12px 16px;
+        border-radius: 8px;
+    }
+    .form-label {
+        font-weight: 500;
+        color: #374151;
+    }
+    .profile-picture-preview {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border: 4px solid #f3f4f6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-7">
+            
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">Profilni tahrirlash</h2>
+                    <p class="text-muted">Ma'lumotlaringizni yangilab boring</p>
+                </div>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                    <i class="fa fa-arrow-left"></i> Orqaga
+                </a>
+            </div>
+
+            <div class="card profile-card">
+                <div class="card-body p-5">
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Profile Picture -->
+                        <div class="text-center mb-5">
+                            <div class="position-relative d-inline-block">
+                                {% if userprofile.profile_picture %}
+                                    <img id="preview" src="{{ userprofile.profile_picture.url }}" 
+                                         class="rounded-circle profile-picture-preview" alt="Profile">
+                                {% else %}
+                                    <img id="preview" src="{% static 'images/default-avatar.png' %}" 
+                                         class="rounded-circle profile-picture-preview" alt="Profile">
+                                {% endif %}
+                            </div>
+                            <div class="mt-3">
+                                {{ profile_form.profile_picture }}
+                                <small class="text-muted">Rasmni tanlang (ixtiyoriy)</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Asosiy ma'lumotlar -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Ism</label>
+                                {{ user_form.first_name }}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Familiya</label>
+                                {{ user_form.last_name }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Email manzil</label>
+                            {{ user_form.email }}
+                            <small class="text-muted">Emailni o'zgartirish uchun admin bilan bog'laning</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Telefon raqam</label>
+                            {{ user_form.phone_number }}
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h5 class="mb-4">Yetkazib berish ma'lumotlari</h5>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-4">
+                                <label class="form-label">Manzil (asosiy)</label>
+                                {{ profile_form.address_line_1 }}
+                            </div>
+                            <div class="col-md-12 mb-4">
+                                <label class="form-label">Qo‘shimcha manzil (ixtiyoriy)</label>
+                                {{ profile_form.address_line_2 }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Shahar / Viloyat</label>
+                                {{ profile_form.city }}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Davlat</label>
+                                {{ profile_form.country }}
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="fa fa-save me-2"></i> Saqlash
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Rasmni oldindan ko'rish
+    document.getElementById('id_profile_picture').addEventListener('change', function(e) {
+        const preview = document.getElementById('preview');
+        const file = e.target.files[0];
+        
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                preview.src = event.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+{% endblock %}

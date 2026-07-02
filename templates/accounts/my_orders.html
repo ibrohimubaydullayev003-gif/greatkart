@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buyurtmalarim - GreatKart{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0 fw-bold">Mening buyurtmalarim</h2>
+        <a href="#" class="btn btn-outline-primary" onclick="history.back(); return false;">
+            <i class="fa fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
+    </div>
+    
+    {% if orders %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Buyurtma raqami</th>
+                    <th>Sana</th>
+                    <th>Umumiy summa</th>
+                    <th>Holat</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>#{{ order.order_number }}</strong></td>
+                    <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                    <td class="fw-bold text-primary">${{ order.order_total|floatformat:2 }}</td>
+                    <td>
+                        <span class="badge bg-{% if order.status == 'Completed' %}success{% elif order.status == 'Cancelled' %}danger{% else %}warning{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'order_detail' order.order_number %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fa fa-eye"></i> Batafsil
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fa fa-box-open fa-5x text-muted mb-4"></i>
+        <h4>Hozircha buyurtmalar yo'q</h4>
+        <p class="text-muted">Birinchi buyurtmangizni joylashtiring!</p>
+        <a href="{% url 'store' %}" class="btn btn-primary">Do'konga o'tish</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

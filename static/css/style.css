@@ -1,0 +1,74 @@
+body {
+    background-color: #f8f9fa; /* och kulrang - oq o'rniga */
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Banner */
+.hero-banner {
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hero-banner h1 {
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Kartalar uchun hover effekti */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(49, 130, 206, 0.25) !important;
+}
+
+/* Umumiy ranglar */
+.btn-primary {
+    background-color: #3182CE;
+    border-color: #3182CE;
+}
+
+.btn-primary:hover {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+
+
+.hero-banner {
+    transition: all 0.4s ease;
+}
+
+.product-card {
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(49, 130, 206, 0.25) !important;
+}
+
+.product-img {
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.08);
+}
+
+
+
+.product-card {
+    transition: all 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+.hover-scale:hover {
+    transform: scale(1.03);
+}

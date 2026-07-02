@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kirish{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h3 class="card-title text-center mb-4">Kirish</h3>
+                    
+                    <form method="POST" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="username" class="form-control" placeholder="Email kiriting" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Parol</label>
+                            <input type="password" name="password" class="form-control" placeholder="Parolingiz" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Kirish</button>
+                        <a href="{% url 'home' %}" class="btn btn-link text-decoration-none w-100 text-center mb-4 back-btn d-flex align-items-center justify-content-center">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left me-2" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+    </svg>
+    Bosh sahifaga qaytish
+</a>
+                    </form>
+                    
+                    <p class="text-center mb-2">
+                        <a href="{% url 'forgotPassword' %}">Parolni unutdingizmi?</a>
+                    </p>
+                    <p class="text-center mb-0">
+                        Hisobingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

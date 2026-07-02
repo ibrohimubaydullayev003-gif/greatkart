@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mahsulot qo'shish{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fa fa-plus-circle"></i>
+                        Yangi mahsulot qo'shish
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Mahsulot nomi</label>
+                            {{ form.product_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kategoriya</label>
+                            {{ form.category }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tavsifi</label>
+                            {{ form.description }}
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Narxi</label>
+                                {{ form.price }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Soni</label>
+                                {{ form.stock }}
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Rasm</label>
+                            {{ form.images }}
+                        </div>
+
+                        <div class="form-check mb-4">
+                            {{ form.is_available }}
+                            <label class="form-check-label">
+                                Sotuvda mavjud
+                            </label>
+                        </div>
+
+                        <button class="btn btn-success">
+                            <i class="fa fa-save"></i>
+                            Mahsulotni saqlash
+                        </button>
+
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                            Bekor qilish
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

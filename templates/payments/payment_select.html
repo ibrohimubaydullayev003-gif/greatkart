@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}To'lov usulini tanlang{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h4 class="mb-0">To'lov usulini tanlang</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4 text-center">
+                        <p class="mb-1">Buyurtma raqami: <strong>{{ order.order_number }}</strong></p>
+                        <p class="mb-0">To'lov summasi: <strong>${{ order.order_total|floatformat:2 }}</strong></p>
+                    </div>
+                    
+                    <div class="d-grid gap-3">
+                        <a href="{{ payme_url }}" class="btn btn-lg btn-outline-primary d-flex align-items-center justify-content-center gap-3" target="_blank">
+                            <img src="{% static 'images/payme.png' %}" alt="Payme" style="max-height: 30px;">
+                            <span>Payme orqali to'lash</span>
+                        </a>
+                        
+                        <a href="{{ click_url }}" class="btn btn-lg btn-outline-success d-flex align-items-center justify-content-center gap-3" target="_blank">
+                            <img src="{% static 'images/click.png' %}" alt="Click" style="max-height: 30px;">
+                            <span>Click orqali to'lash</span>
+                        </a>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <p class="text-muted small mb-0">
+                            To'lov xavfsiz amalga oshiriladi. Sizning ma'lumotlaringiz himoyalangan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

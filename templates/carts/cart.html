@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Savatcha{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end mb-4">
+    <a href="{% url 'home' %}" 
+       class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 px-4 py-2 back-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+        </svg>
+        Bosh sahifaga qaytish
+    </a>
+</div>
+<div class="container">
+    <h3 class="mb-4">Savatcha</h3>
+    
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Mahsulot</th>
+                                <th>Narx</th>
+                                <th>Miqdor</th>
+                                <th>Jami</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cart_item in cart_items %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ cart_item.product.images.url }}" width="60" class="me-3" alt="">
+                                        <div>
+                                            <h6 class="mb-0">{{ cart_item.product.product_name }}</h6>
+                                            {% for var in cart_item.variations.all %}
+                                            <small class="text-muted">{{ var.variation_category }}: {{ var.variation_value }}</small><br>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>${{ cart_item.product.price }}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'remove_cart' cart_item.product.id cart_item.id %}" class="btn btn-outline-secondary">-</a>
+                                        <span class="btn btn-outline-secondary disabled">{{ cart_item.quantity }}</span>
+                                        <a href="{% url 'add_cart' cart_item.product.id %}" class="btn btn-outline-secondary">+</a>
+                                    </div>
+                                </td>
+                                <td>${{ cart_item.sub_total }}</td>
+                                <td>
+                                    <a href="{% url 'remove_cart_item' cart_item.product.id cart_item.id %}" class="btn btn-sm btn-danger">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Buyurtma xulosasi</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Jami:</span>
+                        <span>${{ total }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Soliq (12%):</span>
+                        <span>${{ tax|floatformat:2 }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Umumiy:</strong>
+                        <strong>${{ grand_total|floatformat:2 }}</strong>
+                    </div>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100">
+                        Buyurtma berish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fa fa-shopping-cart fa-4x text-muted mb-3"></i>
+        <h4>Savatcha bo'sh</h4>
+        <p class="text-muted">Xarid qilish uchun mahsulotlar qo'shing</p>
+        <a href="{% url 'store' %}" class="btn btn-primary">Do'konga o'tish</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
